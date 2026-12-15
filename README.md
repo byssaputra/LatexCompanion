@@ -1,4 +1,4 @@
-# LatexCompanion
+﻿# LatexCompanion
 
 Repositori kode sumber dan templat penyusunan buku atau dokumen terstruktur berbasis LaTeX.
 
@@ -24,3 +24,4 @@ latexmk -pdf main.tex
 ## Persyaratan Sistem
 * Distribusi TeX (seperti **TeX Live** di Linux).
 * Paket standar LaTeX (`babel`, `graphicx`, `booktabs`, `makeidx`, `csquotes`).
+#
