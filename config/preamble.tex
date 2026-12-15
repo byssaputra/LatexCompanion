@@ -1,0 +1,52 @@
+% ==========================================================================
+% Konfigurasi umum dokumen
+% --------------------------------------------------------------------------
+
+% 1. Bahasa dan encoding
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+
+
+% 2. Geometri halaman cetak 2 sisi
+\usepackage[a4paper,
+			inner=2.5cm,
+			outer=2.0cm,
+			top=2.5cm,
+			bottom=2.5cm,
+			bindingoffset=0.5cm,
+			headheight=15pt]{geometry}
+
+		
+% 3. Format Matematika, gambar dan tabel
+\usepackage{amsmath, % penataan rumus math
+			amssymb, % memperluas simbol math
+			amsthm}	% mengelola struktur ilmiah matematika
+
+\usepackage{booktabs} % buat tabel horizontal rapi
+\usepackage{graphicx} % menyisipkan gambar
+\graphicspath{{figures/}} % mendaftar folder figures/ agar lokasi gambar dibaca secara otomatis
+
+
+% 4.  Inisialisasi indeks istilah
+\usepackage{makeidx} 
+\makeindex
+
+
+% 5. Inisialisasi header dinamis
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\slshape\leftmark} % judul bab di kiri halaman genap
+\fancyhead[RO]{\small\slshape\rightmark} % judul seksi di kanan halaman ganjil
+\fancyfoot[LE,RO]{\bfseries\thepage} % nomor halaman di sudut luar
+
+
+% 6. Mengatur kutipan
+\usepackage{csquotes}
+
+% 7. Daftar isi menjadi hyperlink
+\usepackage{hyperref}
+
+% 8. Jenis font
+\usepackage{bookman} % Font Bookman

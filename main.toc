@@ -1,0 +1,8 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}A Brief History}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Today's System}{10}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Working With This Book}{10}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}What's Here}{10}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Typographic Conventions}{10}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Using The Example}{10}{subsection.1.3.3}%
