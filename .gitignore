@@ -1,0 +1,54 @@
+# File sementara hasil kompilasi LaTeX
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+*.dvi
+*.xdv
+*-converted-to.*
+
+# File indeks, daftar pustaka, dan glosarium
+*.bbl
+*.bcf
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+*.idx
+*.ilg
+*.ind
+*.ist
+*.gls
+*.glo
+*.glg
+*.acn
+*.acr
+*.alg
+
+# File SyncTeX dan editor (TeXstudio, VS Code, dll.)
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.synctex.gz(busy)
+*.pdfsync
+*.bak
+*.sav
+
+# File sementara paket khusus (minted, tikz, beamer, dll.)
+_minted*
+*.nav
+*.snm
+*.vrb
+*.thm
+
+# File sistem Linux
+*~
+.directory
