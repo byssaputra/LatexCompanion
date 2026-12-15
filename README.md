@@ -1,20 +1,26 @@
 # LatexCompanion
 
-Kumpulan templat, kode sumber, dan dokumentasi proyek berbasis LaTeX.
+Repositori kode sumber dan templat penyusunan buku atau dokumen terstruktur berbasis LaTeX.
 
-## Struktur Proyek
-* `main.tex` — File utama dokumen LaTeX.
-* `*.pdf` — Hasil kompilasi dokumen akhir.
-
-## Cara Kompilasi
-Proyek ini dapat dikompilasi menggunakan editor seperti **TeXstudio** atau langsung melalui terminal Linux:
-
-```bash
-pdflatex main.tex
+## Struktur Direktori
+```text
+LatexCompanion/
+├── chapters/    # File konten bab-bab dokumen (.tex)
+├── config/      # Konfigurasi paket, gaya halaman, dan makro kustom
+├── figures/     # Aset gambar dan ilustrasi dokumen
+├── main.tex     # File utama untuk menggabungkan seluruh bab dan konfigurasi
+└── main.pdf     # Dokumen akhir hasil kompilasi
 ```
 
-*(Jika menggunakan indeks atau daftar pustaka, jalankan `makeindex` atau `bibtex` sebelum kompilasi ulang).*
+## Cara Kompilasi
+Gunakan editor seperti **TeXstudio** atau kompilasi langsung melalui terminal menggunakan `latexmk` agar daftar isi dan indeks (`makeidx`) terproses otomatis:
+
+```bash
+latexmk -pdf main.tex
+```
+
+*(Alternatif manual: jalankan `pdflatex main.tex`, diikuti `makeindex main.idx`, lalu `pdflatex main.tex` kembali).*
 
 ## Persyaratan Sistem
 * Distribusi TeX (seperti **TeX Live** di Linux).
-* Paket pendukung standar (`babel`, `graphicx`, `booktabs`, `makeidx`, `csquotes`).
+* Paket standar LaTeX (`babel`, `graphicx`, `booktabs`, `makeidx`, `csquotes`).
