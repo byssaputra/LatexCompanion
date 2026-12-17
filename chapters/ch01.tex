@@ -142,6 +142,13 @@
 	
 	The most obviously important files in any \LaTeX\ based documentation project are the \emph{input source files}. Typically, there will be a master file that uses other subsidiary files (see Section 2.1). These files most often have the extension .tex (code documentation for \LaTeX\ typically carries the extension .dtx; see Chapter 14); they are commonly known as "plain text files" since they can be prepared with basic text editor. Often, external graphical images are included in the typeset document utilizing the graphics interface described in Section 10.2.
 	
+	\LaTeX\ also needs several files containing structure and layout definitions: \emph{class} file with extension .cls; \emph{option} files with the extension .clo; \emph{package} files with the extension .sty (See Appendix A). Many of these are provided by the basic system set-up, but others may be supplied by individual users. \LaTeX\ is distributed with five standard document classes: article, report, book, slides, and letter. These document classes can be customized by the contents of other files specified either by class options or by loading additional packages as described in Section 2.1. In addition, many \LaTeX\ documents will implicitly input \emph{language definition files} of the babel system with the extension .ldf (See Chapter 9) and \emph{encoding definition files} of the inputenc/fontenc packages with the extension .def (see Chapter 7).
+	
+	The information that \LaTeX\ needs about the glyphs to be typeset is found in \TeX\ \emph{font metric} files (extension .tfm). This does not include information about the shapes of glyphs, only about their dimensions. Information about which font files are needed by \LaTeX\ is stored in \emph{font definition} files (extension .fd). Both types are loaded automatically when necessary. See Chapter 7 for further information about font resources.
+	
+	 
+	 
+	
 	
 	
 	
