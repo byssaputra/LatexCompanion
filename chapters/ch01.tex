@@ -144,7 +144,15 @@
 	
 	\LaTeX\ also needs several files containing structure and layout definitions: \emph{class} file with extension .cls; \emph{option} files with the extension .clo; \emph{package} files with the extension .sty (See Appendix A). Many of these are provided by the basic system set-up, but others may be supplied by individual users. \LaTeX\ is distributed with five standard document classes: article, report, book, slides, and letter. These document classes can be customized by the contents of other files specified either by class options or by loading additional packages as described in Section 2.1. In addition, many \LaTeX\ documents will implicitly input \emph{language definition files} of the babel system with the extension .ldf (See Chapter 9) and \emph{encoding definition files} of the inputenc/fontenc packages with the extension .def (see Chapter 7).
 	
+	\LaTeX\ membutuhkan beberapa file untuk mendefinisikan struktur dan tata letak. File-file yang dibutuhkan adalah file-file \emph{class} dengan ekstensi .cls, file-file \emph{option} dengan ekstensi .clo, dan file-file \emph{package} dengan ekstensi .sty. Penjelasan lengkap mengenai file-file ini bisa anda baca pada lampiran A. Sebagian besar file-file ini merupakan file pengaturan dasar, sementara sebagian yang lain dibuat oleh pengguna. \LaTeX\ didistribusikan dengan 5 kelas dokumen standar, yaitu kelas artikel, laporan, buku, \emph{slide}, dan surat. Kelas-kelas dokumen ini dapat dikostumisasi menggunakan beberapa file \emph{class} atau dengan menjalankan paket-paket tambahan yang akan dijelaskan pada sesi 2.1. Secara implisit, banyak dokumen \LaTeX\ menginput file-file yang mendefinisikan pengaturan bahasa. File pengaturan bahasa ini berasal dari sistem \emph{babel} dengan ekstensi .ldf (bab 9). Selain itu, \LaTeX\ juga secara implisit mendefinisikan file-file \emph{encoding} oleh paket-paket \emph{inputenc/fontenc} dengan ekstensi .def (perhatikan bab 7).
+	
 	The information that \LaTeX\ needs about the glyphs to be typeset is found in \TeX\ \emph{font metric} files (extension .tfm). This does not include information about the shapes of glyphs, only about their dimensions. Information about which font files are needed by \LaTeX\ is stored in \emph{font definition} files (extension .fd). Both types are loaded automatically when necessary. See Chapter 7 for further information about font resources.
+	
+	File font metric \TeX\ yang berekstensi .tfm berisi informasi yang dibutuhkan oleh \LaTeX\ untuk mengatur \emph{glyph}. \emph{Glyph} adalah bentuk atau karakter huruf. File ini tidak memuat informasi mengenai bentuk \emph{glyph} tetapi hanya dimensinya, seperti lebar, tinggi, kedalaman, jarak antar huruf dan ligatur. Informasi mengenai file yang mana saja yang mengatur font disimpan dalam file yang mendefinisikan font dengan ekstensi .fd. Kedua jenis file ini dimuat secara otomatis ketika diperlukan. Bab 7 akan menjelaskan lebih lanjut mengenai pengaturan font.
+	
+	
+	
+	
 	
 	 
 	 
