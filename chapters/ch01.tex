@@ -166,6 +166,50 @@
 	
 	A file with the extension \verb|.idx| contains individual unsorted items to be indexed. These items need to be sorted, and unified by a program like \verb|makeindex| or \verb|xindy| (See Chapter 11). The sorted version is typically placed into a file (extension \verb|.ind|) that is itself input to \LaTeX. For \verb|makeindex|, the \emph{index style information} file has an extension of \verb|.ist| and its transcript file has an extension \verb|.ilg|; in contrast \verb|xindy| appears not to use any predefined file types.
 	
+	\begin{table}[htbp]
+		\centering
+		\caption{Table 1.1. Overview of the file types used by \TeX\ and \LaTeX}
+		\label{tab:table0101}
+		\begin{tabular}{>{\raggedright\arraybackslash}p{4cm} >{\centering\arraybackslash}p{4cm} >{\raggedleft\arraybackslash}p{4cm}}
+			\toprule
+			 		           & File Type               & Common File Extension(s) \\
+			\midrule
+			Document Input     & text                    & \verb|.tex .dtx .ltx| \\
+						       & bibliography 	         & \verb|.bbl| \\
+						       & index / glossary        & \verb|.ind|/\verb|.gnd| \\
+			Graphics 	       & internal                & \verb|.tex| \\
+						       & external		         & \verb|.ps .eps .tif| 
+						       							   \verb|.png .jpg .gif|
+						       							   \verb|.pdf| \\
+			Other Input        & layout and structure    & \verb|.clo .cls .sty| \\
+				               & encoding definitions    & \verb|.def| \\
+				               & language definitions    & \verb|.ldf| \\
+				               & font access definitions & \verb|.fd| \\
+				               & configuration data      & \verb|.cfg| \\
+			Internal
+			Communication
+			(Input and Output) & auxiliary 				 & \verb|.aux| \\
+							   & table of content		 & \verb|.toc| \\
+							   & list of figures/tables  & \verb|.lof| /
+							   							   \verb|.lot| \\
+			Low-level \TeX\ 
+			Input              & format 				 & \verb|.fmt| \\
+							   & font metrics			 & \verb|.tfm| \\
+			Output 			   & formatted result        & \verb|.dvi .pdf| \\
+			Bibliography
+			(BIB\TeX)          & input/output 			 & \verb|.aux|/
+			                                               \verb|.bbl| \\
+							   & database /
+							     style / transcript		 & \verb|.bib|/
+							                               \verb|.bst| 
+							                               \verb|.blg| \\
+			Index
+			(MakeIndex)        & input/output 			 & \verb|.idx|/\verb|.ind| \\
+							   & style/transcript		 & \verb|.ist|/\verb|.ilg| \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
 	% Table 1.1. Overview of the file types used by \TeX\ and \LaTeX
 	
 	Information about bibliographic citation (see Chapter 12) in a document is normally output by \LaTeX\ to the \emph{auxiliary} file. This information is used first to extract the necessary information from a bibliographic database and then to sort it; the sorted version is put into a \emph{bibliography} file (extension \verb|.bbl|) that is itself input to \LaTeX. If the system uses BIB\TeX (see Chapter 13) for this task, then the \emph{bibliographic database} files with have an extension of \verb|.bib|, and information about the process will be in a \emph{bibliography style} file (extension \verb|.bst|). Its transcript file has the extension \verb|.blg|.
