@@ -170,6 +170,13 @@
 	
 	Information about bibliographic citation (see Chapter 12) in a document is normally output by \LaTeX\ to the \emph{auxiliary} file. This information is used first to extract the necessary information from a bibliographic database and then to sort it; the sorted version is put into a \emph{bibliography} file (extension \verb|.bbl|) that is itself input to \LaTeX. If the system uses BIB\TeX (see Chapter 13) for this task, then the \emph{bibliographic database} files with have an extension of \verb|.bib|, and information about the process will be in a \emph{bibliography style} file (extension \verb|.bst|). Its transcript file has the extension \verb|.blg|.
 	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.75\textwidth]{figure0101.png}
+		\caption{Figure 1.1. Data flow in the \LaTeX\ system}
+		\label{fig:figure0101}
+	\end{figure}
+	
 	% Figure 1.1. Data flow in the \LaTeX\ system
 	
 	Because of the limitations of \TeX, especially its failure to handle graphics, it is often necessary to complete the formatting of some elements of the typeset document after \TeX\ has positioned everything and written this information to the \verb|.dvi| file. This is normally done by attaching extra information and handling instructions at the correct "geometrical position in the typeset document", using \TeX's \verb|\special| primitive that simply puts this information at the correct place in the \verb|.dvi| file (Chapter 10). this information may be simply the name of a graphics file to be input; or it may be instructions in a graphics language. Currently the most common such secondary formatter is a \verb|PostScript| interpreter. To use this method, all information output by \TeX\ to the \verb|.dvi| file, including that in the \verb|\specials|, must be transformed into \verb|PostScript| code; application to do this form part of all \LaTeX\ systems.
