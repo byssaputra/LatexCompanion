@@ -150,7 +150,7 @@
 	
 	File font metric \TeX\ yang berekstensi \verb|.tfm| berisi informasi yang dibutuhkan oleh \LaTeX\ untuk mengatur \emph{glyph}. \emph{Glyph} adalah bentuk atau karakter huruf. File ini tidak memuat informasi mengenai bentuk \emph{glyph} tetapi hanya dimensinya, seperti lebar, tinggi, kedalaman, jarak antar huruf dan ligatur. Informasi mengenai file yang mana saja yang mengatur font disimpan dalam file yang mendefinisikan font dengan ekstensi \verb|.fd|. Kedua jenis file ini dimuat secara otomatis ketika diperlukan. Bab 7 akan menjelaskan lebih lanjut mengenai pengaturan font.
 	
-	A few other files need to be available tp \TeX, but you are even less likely to come across them directly. An example includes the \LaTeX\ format file \verb|latex.fmt| that contains the core \LaTeX\ instructions, precompiled for processing by the \TeX\ formatter. There are some situations in which this format needs to be recompiled-for example, when changing the set of hyphenation rules available to \LaTeX\ (configured in language .dat, see section 9.5.1) and, of course, when a new \LaTeX\ kernel is made available. The details regarding how such formats are generated differ from one \TeX\ implementation to the next, so they are not described in this book.
+	A few other files need to be available tp \TeX, but you are even less likely to come across them directly. An example includes the \LaTeX\ format file \verb|latex.fmt| that contains the core \LaTeX\ instructions, precompiled for processing by the \TeX\ formatter. There are some situations in which this format needs to be recompiled-for example, when changing the set of hyphenation rules available to \LaTeX\ (configured in language \verb|.dat|, see section 9.5.1) and, of course, when a new \LaTeX\ kernel is made available. The details regarding how such formats are generated differ from one \TeX\ implementation to the next, so they are not described in this book.
 	
 	
 	The output from \LaTeX\ itself is a collection of \emph{internal} files (see below), plus one very important file that contains all the information produced by \TeX\ about the typeset form of the document.
@@ -261,6 +261,24 @@
 		Some of the material covered in the book may be considered "low-level" \TeX\ that has no place in a book \LaTeX. However, to the authors' knowledge, much of this information has never been described in the "\LaTeX" context though it is important. Moreover, we do not think that it would be helpful simply to direct readers to books like "The \TeX book", because most of the advice given in books about Palin \TeX\ is either not applicable to \LaTeX\ or, worse, produces subtle errors if used with \LaTeX. In some sections we have, therefore, tried to make the treatment as self-contained as possible by providing all the information about the underlying \TeX\ engine that is relevant and useful within the \LaTeX\ context.
 		
 		\subsection{Typographic Conventions}
+		
+		It is essential that the presentation of the material immediately its function in the framework of the text. Therefore, we present below the typographic conventions used in this book.
+		
+		Throughout the text, \LaTeX\ command and environment names are set in monospaced type (e.g. \verb|\caption|, \verb|enimerate|, \verb|\begin{tabular}|, while names of package and class files are in sans serif type(e.g. \verb|article|). Commands to be typed by the user on a computer terminal are shown in monospaced type and are underlined (e.g, This is user input)).
+		
+		The syntax of the more complex \LaTeX\ commands is presented inside a rectangular box. Command arguments are shown in italic type:
+		
+		%\begin{lstlisting}
+		%	\titlespacing*{cmd}{left-sep}{before-sep}{after-sep}{right-sep}
+		%\end{lstlisting}
+		
+		\begin{verbatim}
+			\titlespacing*{cmd}{left-sep}{before-sep}{after-sep}{right-sep}
+		\end{verbatim}
+		
+		In \LaTeX, optional arguments are denoted with square brackets and star indicates a variant form (i.e., is also optional), so the above box means that the \verb|\titlespacing| command can come in four different incarnations:
+		
+		
 		
 		\subsection{Using The Example}
 		
