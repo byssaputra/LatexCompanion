@@ -268,15 +268,19 @@
 		
 		The syntax of the more complex \LaTeX\ commands is presented inside a rectangular box. Command arguments are shown in italic type:
 		
-		%\begin{lstlisting}
-		%	\titlespacing*{cmd}{left-sep}{before-sep}{after-sep}{right-sep}
-		%\end{lstlisting}
-		
 		\begin{verbatim}
 			\titlespacing*{cmd}{left-sep}{before-sep}{after-sep}{right-sep}
 		\end{verbatim}
 		
 		In \LaTeX, optional arguments are denoted with square brackets and star indicates a variant form (i.e., is also optional), so the above box means that the \verb|\titlespacing| command can come in four different incarnations:
+		
+		\begin{verbatim}
+			\titlespacing{cmd}{left-seo}{before-sep}{after-sep}
+			\titlespacing{cmd}{left-seo}{before-sep}{after-sep}{right-sep}
+			\titlespacing*{cmd}{left-seo}{before-sep}{after-sep}
+			\titlespacing*{cmd}{left-seo}{before-sep}{after-sep}{right-sep}
+		\end{verbatim}
+		
 		
 		
 		
