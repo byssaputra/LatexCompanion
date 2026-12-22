@@ -432,6 +432,44 @@
 		
 		So let us assume you wish to reuse the code from the following example
 		
+		\begin{multicols}{2}
+			% Kolom 1
+			{\Large 1 \ \ Equations...} \\ \\
+			$(a + b)^2 = a^2 + 2ab + b^2$ (1.1) \\
+			$(a - b)^2 = a^2 + 2ab + b^2$ (1.2) \\
+			
+			{\Large 2 \ \ ...per section} \\ \\
+			$(a + b)(a - b) = a^2 - b^2$ (2.1) \\
+			
+			\columnbreak
+			% Kolom 2
+			\begin{verbatim}
+				\makeletter % '@' now normal
+				"letter"
+				\@addtoreset{equation}{section}
+				\makeatother % '@' is restored as
+				"non-letter"
+				\renewcommand\theequation{
+					\oldstylenums
+					{\thesection}%.\oldstylenums
+					{\arabic{equation}}
+				}
+				
+				\section{/Equations\ldots}
+				\begin{equation}
+					(a+b)^2 = a^2 + 2ab + b^2
+				\end{equation}
+				\begin{equation}
+					(a-b)^2 = a^2 - 2ab + b^2
+				\end{equation}
+				
+				\section{ldots per section}
+				\begin{equation}
+					(a+b)(a-b) = a^2 - b^2 
+				\end{equation}
+			\end{verbatim}
+		\end{multicols}
+		
 		You have two alternatives: You can the preamble code (i.e., code colored blue) into your own document preamble or you can place that code-but without the \verb|\makearletter| and \verb|makeatother|-in a package file (e.g., \verb|reseteqn.sty|) and afterward load this "package" in the preamble of your own documents with \verb|\usepackage{reseteqn}|.
 		
 		
