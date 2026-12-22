@@ -410,11 +410,28 @@
 		 			(a + b)^2 = a^2 + 2ab + b^2
 	 			\end{equation}
 		 	\end{verbatim}
-		 	
 		 \end{multicols}
 		 
+		 All of these example are "complete" if you mentally add a \verb|\documentclass| line (with the \verb|article| class \footnote{Except for example involving the \texttt{\textbackslash chapter} command, which need the \texttt{report} or \texttt{book} class} as an argument) and surround the body of the example with a \verb|document| environment. In fact, this is how all of the (nearly 1000) examples in this book were produced. When processing the book, special \LaTeX\ commands take the source lines for an example and write them to an external file, thereby automatically adding the \verb|\documentclass| and the \verb|document| environment lines. This turns each example into a small but complete \LaTeX\ document. These documents are then externally processed (using a mechanism that runs each example as often as necessary, including the generation of a bibliography through BIB\TeX). The result is converted into small \verb|EPS| graphics, which are then loaded in the appropriate place the next time \LaTeX\ is run on the whole book. More details on the actual implementation of this scheme can be found in Section 3.4.3 on page 162.
 		 
+		 Throughout the book, blue notes are sprinkled in the margin to help you easily find certain information that would otherwise be hard to locate. In a few cases these note exhibit a warning sign, including that you should probably read this information even if you are otherwise only skimming through the particular section.
 		 
 		\subsection{Using The Example}
+		
+		Our aim when producing this book was to make it as useful as possible for our readers. For this reason the book contains nearly 1000 complete, self-contained examples of all aspects of typesetting covered in the book.
+		
+		These examples are made available in source format on CTAN in \verb|info/examples/tlc| and are also provided on the accompanying CD-ROM in \verb|Books/tlc2/examples|. The examples are numbered per section , and each number is shown in a small box in the inner margin (e.g., 1-3-4 for the example on the preceding page). These numbers are also used for the external file names by appending \verb|.ltx| (single-page examples) or \verb|.ltx2| (double-page examples).
+		
+		To reuse any of the examples it is usually sufficient to copy the preamble code (typeset in \verb|blue|) into the preamble of your document and, if necessary, adjust the document text as shown. In some cases it might be more convenient to place the preamble code into your own package (or class file), thus allowing you to load this package in multiple documents using \verb|\usepackage|. If you want to do the latter, there are two points to observe:
+		
+		\begin{itemize}
+			\item Any use \verb|\usepackge| in the preamble code should be replaced by \verb|\RequirePackage|, which is the equivalent command for use in package and class file (see Section A.4.5).
+			
+			\item Any occurrence of \verb|\makeatletter| and \verb|makeatother| \emph{must} be removed from the preamble code. This is very important because the \verb|\makeatother| would stop correct reading of such a file.
+		\end{itemize}
+		
+		So let us assume you wish to reuse the code from the following example
+		
+		You have two alternatives: You can the preamble code (i.e., code colored blue) into your own document preamble or you can place that code-but without the \verb|\makearletter| and \verb|makeatother|-in a package file (e.g., \verb|reseteqn.sty|) and afterward load this "package" in the preamble of your own documents with \verb|\usepackage{reseteqn}|.
 		
 		
