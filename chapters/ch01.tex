@@ -385,17 +385,33 @@
 		
 		\begin{verbatim}
 			\usepackage{ragged2e}
-			This is a wide line, whose input commands and output result cannot be shown nicely in two columns.
+			This is a wide line, whose input commands and output result
+			cannot be shown nicely in two columns.
 		\end{verbatim}
 		 
 		 Depending on the example content, some additional explanation might appear between input and output (as in this case).
 		 
 		 
 		 \begin{verbatim}
-		 	This is a wide line, whose input commands and output result cannot be shown nicely in two columns.
+		 	This is a wide line, whose input commands and output result
+		 	cannot be shown nicely in two columns.
 		 \end{verbatim}
 		 
 		 Chapter 8 shows yet another example format, where the margins of the example are explicitly indicated with thin blue vertical rules. This is done to better show the precise placement of displayed formulas and their tags in relation to the text margins.
+		 
+		 \begin{multicols}{2}
+		 	% Kolom 1
+		 	(1) $ (a + b)^2 = a^2 + 2ab + b^2 $
+		 	\columnbreak
+		 	% Kolom 2
+		 	\begin{verbatim}
+		 		\usepackage[leqno]{amsmath}
+		 		\begin{equation}
+		 			(a + b)^2 = a^2 + 2ab + b^2
+	 			\end{equation}
+		 	\end{verbatim}
+		 	
+		 \end{multicols}
 		 
 		 
 		 
