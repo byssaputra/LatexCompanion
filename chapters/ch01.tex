@@ -150,7 +150,8 @@
 	
 	File font metric \TeX\ yang berekstensi \verb|.tfm| berisi informasi yang dibutuhkan oleh \LaTeX\ untuk mengatur \emph{glyph}. \emph{Glyph} adalah bentuk atau karakter huruf. File ini tidak memuat informasi mengenai bentuk \emph{glyph} tetapi hanya dimensinya, seperti lebar, tinggi, kedalaman, jarak antar huruf dan ligatur. Informasi mengenai file yang mana saja yang mengatur font disimpan dalam file yang mendefinisikan font dengan ekstensi \verb|.fd|. Kedua jenis file ini dimuat secara otomatis ketika diperlukan. Bab 7 akan menjelaskan lebih lanjut mengenai pengaturan font.
 	
-	A few other files need to be available tp \TeX, but you are even less likely to come across them directly. An example includes the \LaTeX\ format file \verb|latex.fmt| that contains the core \LaTeX\ instructions, precompiled for processing by the \TeX\ formatter. There are some situations in which this format needs to be recompiled-for example, when changing the set of hyphenation rules available to \LaTeX\ (configured in language \verb|.dat|, see section 9.5.1) and, of course, when a new \LaTeX\ kernel is made available. The details regarding how such formats are generated differ from one \TeX\ implementation to the next, so they are not described in this book.
+	A few other files need to be available to \TeX, but you are even less likely to come across them directly. An example includes the \LaTeX\ format file \verb|latex.fmt| that contains the core \LaTeX\ instructions, precompiled for processing by the \TeX\ formatter. There are some situations in which this format needs to be recompiled-for example, when changing the set of hyphenation rules available to \LaTeX\ (configured in language \verb|.dat|, see section 9.5.1) and, of course, when a new \LaTeX\ kernel is made available. The details regarding how such formats are generated differ from one \TeX\ implementation to the next, so they are not described in this book.
+	
 	
 	
 	The output from \LaTeX\ itself is a collection of \emph{internal} files (see below), plus one very important file that contains all the information produced by \TeX\ about the typeset form of the document.
@@ -267,11 +268,7 @@
 		Throughout the text, \LaTeX\ command and environment names are set in monospaced type (e.g. \verb|\caption|, \verb|enimerate|, \verb|\begin{tabular}|, while names of package and class files are in sans serif type(e.g. \verb|article|). Commands to be typed by the user on a computer terminal are shown in monospaced type and are underlined (e.g, This is user input)).
 		
 		The syntax of the more complex \LaTeX\ commands is presented inside a rectangular box. Command arguments are shown in italic type:
-		
-		%\begin{lstlisting}
-		%	\titlespacing*{cmd}{left-sep}{before-sep}{after-sep}{right-sep}
-		%\end{lstlisting}
-		
+			
 		\begin{verbatim}
 			\titlespacing*{cmd}{left-sep}{before-sep}{after-sep}{right-sep}
 		\end{verbatim}
