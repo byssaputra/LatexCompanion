@@ -282,7 +282,37 @@
 			\titlespacing*{cmd}{left-seo}{before-sep}{after-sep}{right-sep}
 		\end{verbatim}
 		
+		For some commands, not all combinations of optional arguments and/or star forms are valid. In that case the valid alternative are explicitly shown together, as, for example, in the case pf \LaTeX\ sectioning commands:
 		
+		\begin{verbatim}
+			\section*{title}	\section[toc-entry]{title}
+		\end{verbatim}
+	
+		Here the optional \verb|toc-entry| argument can be present only in the unstarred form; thus, we get the following valid possibilities:
+		
+		\begin{verbatim}
+			\section*{title}
+			\section{title}
+			\section[toc-entry]{title}
+		\end{verbatim}
+	
+		Lines containing example with \LaTeX\ commands are indented and are typeset in a monospaced type at a size somewhat smaller than of the main text:
+		
+		\begin{verbatim}
+			\addtocontents{lof}{\protect\addvspace{10pt}}
+			\addtocontents{lof}{\protect\addvspace{10pt}}
+		\end{verbatim}
+		
+		However, in the majority of cases we provide complete examples together with the output they produce side by side:
+		
+		\begin{multicols}{2}
+			The right column shows the input text to be treated by \LaTeX\ with preamble material shown in blue. In the left column one sees the result after typesetting.
+			
+			\columnbreak % pindah kolom 2
+			
+			\verb|usepackage{ragged2e}| \\
+			The right column shows the input text to be treated by \verb|\LaTeX{}| with preamble material shown in blue. In the left column one sees the result after typesetting.
+		\end{multicols}
 		
 		
 		\subsection{Using The Example}
