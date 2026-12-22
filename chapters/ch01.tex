@@ -268,12 +268,20 @@
 		Throughout the text, \LaTeX\ command and environment names are set in monospaced type (e.g. \verb|\caption|, \verb|enimerate|, \verb|\begin{tabular}|, while names of package and class files are in sans serif type(e.g. \verb|article|). Commands to be typed by the user on a computer terminal are shown in monospaced type and are underlined (e.g, This is user input)).
 		
 		The syntax of the more complex \LaTeX\ commands is presented inside a rectangular box. Command arguments are shown in italic type:
-			
+
 		\begin{verbatim}
 			\titlespacing*{cmd}{left-sep}{before-sep}{after-sep}{right-sep}
 		\end{verbatim}
 		
 		In \LaTeX, optional arguments are denoted with square brackets and star indicates a variant form (i.e., is also optional), so the above box means that the \verb|\titlespacing| command can come in four different incarnations:
+		
+		\begin{verbatim}
+			\titlespacing{cmd}{left-seo}{before-sep}{after-sep}
+			\titlespacing{cmd}{left-seo}{before-sep}{after-sep}{right-sep}
+			\titlespacing*{cmd}{left-seo}{before-sep}{after-sep}
+			\titlespacing*{cmd}{left-seo}{before-sep}{after-sep}{right-sep}
+		\end{verbatim}
+		
 		
 		
 		
