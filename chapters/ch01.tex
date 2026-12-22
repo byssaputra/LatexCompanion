@@ -306,10 +306,12 @@
 		However, in the majority of cases we provide complete examples together with the output they produce side by side:
 		
 		\begin{multicols}{2}
+			\small
 			The right column shows the input text to be treated by \LaTeX\ with preamble material shown in blue. In the left column one sees the result after typesetting.
 			
 			\columnbreak % pindah kolom 2
 			
+			\small \noindent
 			\verb|usepackage{ragged2e}| \\
 			The right column shows the input text to be treated by \verb|\LaTeX{}| with preamble material shown in blue. In the left column one sees the result after typesetting.
 		\end{multicols}
@@ -368,7 +370,34 @@
 		
 		\end{adjustbox}
 		
+		A number of points should be noted here:
 		
+		\begin{itemize}
+			\item We usually arrange the examples to show pages 6 and 7 so that a double spread is displayed.
+			
+			\item We often use the command \verb|\sample| to hold a short piece of text to keep the example code short (the definition for this command is either given as part of example or, as indicated here, repeated from an earlier example-which in this example is simply a lie as \verb|\sample| us not defined).
+			
+			\item The output may or may not show a header and footer. In the above case it shows both.
+			
+		\end{itemize}
+		
+		For large examples, where the input and output cannot be shown conveniently alongside each other, the following layout is used:
+		
+		\begin{verbatim}
+			\usepackage{ragged2e}
+			This is a wide line, whose input commands and output result cannot be shown nicely in two columns.
+		\end{verbatim}
+		 
+		 Depending on the example content, some additional explanation might appear between input and output (as in this case).
+		 
+		 
+		 \begin{verbatim}
+		 	This is a wide line, whose input commands and output result cannot be shown nicely in two columns.
+		 \end{verbatim}
+		 
+		 Chapter 8 shows yet another example format, where the margins of the example are explicitly indicated with thin blue vertical rules. This is done to better show the precise placement of displayed formulas and their tags in relation to the text margins.
+		 
+		 
 		 
 		\subsection{Using The Example}
 		
