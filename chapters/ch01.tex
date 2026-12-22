@@ -318,51 +318,57 @@
 		
 		In case several pages need to shown to prove a particular point, (partial) "page spreads" are displayed and usually framed to indicate that we are showing material from several pages.
 		
-		\noindent
-		% --- Kotak halaman 1 (kiri) ---
-		\fbox{
-			\begin{minipage}[t][4.2cm][s]{0.23\textwidth}
-				\small 1 \quad A TEST \par
-				\vspace{0.35cm}
-				{\Large\bfseries 1 \quad A test} \par 
-				\vspace{0.3cm}
-				\raggedright
+		\begin{adjustbox}{max width=\linewidth}
+			
+			\noindent
+			% --- Kotak halaman 1 (kiri) ---
+			\fbox{
+				\begin{minipage}[t][4.2cm][s]{0.23\textwidth}
+					\small 1 \quad A TEST \par
+					\vspace{0.35cm}
+					{\Large\bfseries 1 \quad A test} \par 
+					\vspace{0.3cm}
+					\raggedright
 					Some text for our page which might get reused over and over again.
 					\vfill
 					\centering \small Page 6 of 7
+				\end{minipage}
+			}
+			\hspace{0.25cm}
+			
+			% --- Kotak Halaman 2 (tengah) ---
+			\fbox{
+				\begin{minipage}[t][4.2cm][s]{0.23\textwidth}
+					\hfill \small 1 \quad A TEST \par 
+					\vspace{0.5cm}
+					\raggedright
+					Some text for our page which might get reused over and over again.
+					\vfill
+					\centering \small Page 7 of 7
+				\end{minipage}
+			}
+			\hspace{0.25cm}
+			
+			% --- Blok kode LaTeX (kanan) ---
+			\begin{minipage}[t]{0.42\textwidth}
+				\vspace{0pt}
+				\footnotesize
+				\begin{verbatim}
+					\usepackage{fancyhdr, lastpage}
+					\pagestyle{fancy}
+					\fancyhf{} % --- clear all field
+					\fancyhead[RO,LE]{\leftmark}
+					\fancyfoot[C]{Page \thepage\ 
+						of \pageref{LastPage}}
+					% \sample defined as before
+					\section{A test}
+					\sample \par \sample 
+				\end{verbatim}
 			\end{minipage}
-		}
-		\hspace{0.25cm}
 		
-		% --- Kotak Halaman 2 (tengah) ---
-		\fbox{
-			\begin{minipage}[t][4.2cm][s]{0.23\textwidth}
-				\hfill \small 1 \quad A TEST \par 
-				\vspace{0.5cm}
-				\raggedright
-				Some text for our page which might get reused over and over again.
-				\vfill
-				\centering \small Page 7 of 7
-			\end{minipage}
-		}
-		\hspace{0.25cm}
+		\end{adjustbox}
 		
-		% --- Blok kode LaTeX (kanan) ---
-		\begin{minipage}[t]{0.42\textwidth}
-			\vspace{0pt}
-			\footnotesize
-			\begin{verbatim}
-				\usepackage{fancyhdr, lastpage}
-				\pagestyle{fancy}
-				\fancyhf{} % --- clear all field
-				\fancyhead[RO,LE]{\leftmark}
-				\fancyfoot[C]{Page \thepage\ 
-							of \pageref{LastPage}}
-				% \sample defined as before
-				\section{A test}
-				\sample \par \sample 
-			\end{verbatim}
-		\end{minipage}
+		
 		 
 		\subsection{Using The Example}
 		
