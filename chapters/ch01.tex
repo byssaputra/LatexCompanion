@@ -174,9 +174,11 @@
 	
 	Finally, \TeX\ generates a transcript file of its activities with the extension \verb|.log|. This file contains a lot of information, such as the names of the files read, the numbers of the pages processed, warning and error massages, and other pertinent data that is especially useful when debugging errors (see Appendix B).
 	
-	
+	Dan akhirnya, \TeX\ juga membuat file dengan ekstensi \verb|.log| untuk mencatat setiap aktivitasnya. File ini berisi informasi mengenai nama file yang dibaca, banyak halaman yang diproses, pesan peringatan dan \emph{error}, dan pesan-pesan lain yang berguna saat proses \emph{debugging}. Lampiran B akan membahas file ini lebih lanjut.
 	
 	A file with the extension \verb|.idx| contains individual unsorted items to be indexed. These items need to be sorted, and unified by a program like \verb|makeindex| or \verb|xindy| (See Chapter 11). The sorted version is typically placed into a file (extension \verb|.ind|) that is itself input to \LaTeX. For \verb|makeindex|, the \emph{index style information} file has an extension of \verb|.ist| and its transcript file has an extension \verb|.ilg|; in contrast \verb|xindy| appears not to use any predefined file types.
+	
+	File dengan ekstensi \verb|.idx| digunakan untuk mengindeks item-item yang belum disortir. Item-item ini harus diindeks kemudian disatukan oleh program seperti \verb|makeindex| atau \verb|xindy|. Untuk penjelasan lengkap mengenai file ini, anda bisa membaca bab 11. Versi yang sudah disortir ditempatkan ke dalam file dengan ekstensi \verb|.ind| yang diinput sendiri oleh \LaTeX. Program \verb|makeindex| membuat file yang menampung gaya pengindeksan dengan ekstensi \verb|.ilg|. Sementara, program \verb|xindy| tidak mendefinisikan file seperti ini.
 	
 	\begin{table}[htbp]
 		\centering
@@ -225,6 +227,8 @@
 	% Table 1.1. Overview of the file types used by \TeX\ and \LaTeX
 	
 	Information about bibliographic citation (see Chapter 12) in a document is normally output by \LaTeX\ to the \emph{auxiliary} file. This information is used first to extract the necessary information from a bibliographic database and then to sort it; the sorted version is put into a \emph{bibliography} file (extension \verb|.bbl|) that is itself input to \LaTeX. If the system uses BIB\TeX (see Chapter 13) for this task, then the \emph{bibliographic database} files with have an extension of \verb|.bib|, and information about the process will be in a \emph{bibliography style} file (extension \verb|.bst|). Its transcript file has the extension \verb|.blg|.
+	
+	
 	
 	\begin{figure}[htbp]
 		\centering
