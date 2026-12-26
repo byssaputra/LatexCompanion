@@ -29,10 +29,49 @@
 		
 		Sama seperti perintah \verb|documnetclass|, perintah \verb|\usepackage| juga memiliki argumen wajib seperti nama paket dan argumen opsional berupa \emph{package options} untuk mengubah perilaku dari paket tersebut.
 		
+		The document classes and the packages reside in external files with extensions \verb|.cls| and \verb|.sty|, respectively. Code for class options is sometimes stored in files (in this case with extension \verb|.clo|) but is normally directly specified in the class or package file (see Appendix A for information on declaring options in classes and packages). However, in case of options, the file name can differ from the option name. For example, the option \verb|11pt| might be related to \verb|art11.clo| when used in the \verb|article| class and to \verb|bk11.clo| inside the \verb|book| class.
 		
-	
+		Informasi mengenai kelas dan paket dokumen disimpan dalam file eksternal dengan ekstensi berturut-turut \verb|.cls| dan \verb|.sty|. Kode untuk kelas \verb|option| terkadang juga disimpan dalam file tersendiri dengan ekstensi \verb|.clo|, tetapi dalam keadaan normal informasi ini disimpan dalam file kelas atau paket. Lampiran A akan menjelaskan cara mendeklarasikan opsi di dalam file kelas dan paket. Dalam beberapa kasus, nama opsi terkadang berbeda. Misal, Opsi ukuran font \verb|11pt| disimpan dengan nama \verb|art11.clo| ketika menggunakan kelas \verb|article|, tetapi untuk kelas \verb|book|, nama file opsi menjadi \verb|bk11.clo|.
+		
+		Commands placed between \verb|\documentclass| and \verb|\begin{document}| are in the so-called \emph{document preamble}. All style parameters must be defined in this preamble, either in package or class files or directly in the document before the \verb|\begin{document}| command, which sets the values for some of the global parameters. A typical document preamble could look similar to the following:
+		
+		Perintah-perintah yang ditempatkan di antara \verb|\documentclass| dan \verb|\begin{document}| disebut sebagai \emph{document preamble}. Semua parameter pengaturan \emph{styling} umum dari suatu dokumen harus dituliskan sebelum perintah \verb|\begin{document}| sebagai parameter global. Hal ini juga berlaku untuk parameter yang tertulis di dalam file kelas atau paket. \emph{Preamble} suatu dokumen biasanya diurutkan seperti ini:
+		
+		\begin{verbatim}
+			\documentclass[twocolumn, a4paper]{article}
+			\usepackage{multicol}
+			\usepackage[german, french]{babel}
+			\addtolength\textheight{3\baselineskip}
+			\begin{document}
+		\end{verbatim}
+		
+		This document preamble defines that the class of the document is \verb|article| and that the layout is influenced by the formatting request \verb|twocolumn| (typeset in two columns) and the option \verb|a4paper| (print on A4 paper). The first \verb|\usepackage| declaration informs \LaTeX\ that this document contains commands and structures provided by the package \verb|multicol|. The \verb|babel| package with the options \verb|german| (support for German language) and \verb|french| (support for French language) is loaded. Finally, the default height of the text body was enlarged by three lines for this document.
+		
+		
+		
+		Generally, nonstandard \LaTeX\ package files contain modifications, extensions, or improvements \footnote{Many of these packages have become de facto standard and are described in this book. This does not mean, however, that packages that are necessarily less important or useful, of inferior quality, or should not be used. We merely concentrated on a few of the more established ones; for others, we chose to explain what functionality is possible in a given area.} with respect to standard \LaTeX, while commands in the preamble define changes for the current document. Thus, to modify, the layout of a document, you have several possibilities:
+		
+		
+		
+		\begin{itemize}
+			\item Change the standard settings for parameters in a class file by options defined for that class
+			\item Add one or more packages to your document and make use of them.
+			\item Change the standard settings for parameters in a packages file by options defined for that package.
+			\item Write your own local packages containing special parameter settings and load them with \verb|usepackage| after the package or class they are supposed to modify (as explained in the next section).
+			\item Make final adjustments inside the preamble.
+		\end{itemize}
+		
+		If you want to get deeper into \LaTeX's internals, you can, of course, define your own general-purpose package that can be manipulated with options. You will find additional information on this topic in Appendix A.
+		
+		
+		
 		\subsection{Processing of options and packages} % 2.1.1
-			Paragraf 2.1.1
+		
+			Today's \LaTeX\ makes a clear distinction between declares option (of a class or package) and general-purpose package files. The latter have to be specified using the \verb|\usepackage| command. Think of options as properties of the whole document (when used in \verb|\documentclass|) or as properties of individual packages (if specified in \verb|\usepackage|).
+			
+			
+			
+			You can specify options in a \verb|\usepackage| commands only if these options are declared by the package. Otherwise, you will receive an error message, informing you that your specified option is unknown to the package in question. Options to the \verb|\documentclass| are handled slightly differently. If a specified option is not declared by the class, it will be assumed to be a "global option".
 		
 		\subsection{Splitting the source file into parts} % 2.1.2
 			Paragraf 2.1.2
