@@ -47,31 +47,38 @@
 		
 		This document preamble defines that the class of the document is \verb|article| and that the layout is influenced by the formatting request \verb|twocolumn| (typeset in two columns) and the option \verb|a4paper| (print on A4 paper). The first \verb|\usepackage| declaration informs \LaTeX\ that this document contains commands and structures provided by the package \verb|multicol|. The \verb|babel| package with the options \verb|german| (support for German language) and \verb|french| (support for French language) is loaded. Finally, the default height of the text body was enlarged by three lines for this document.
 		
+		\verb|Preamble| dokumen ini mendefinisikan kelas dokumen, yaitu \verb|article|, dengan tata letak dua kolom (format \verb|twocolumn|) dan dicetak dengan ukuran kertas A4 (opsi \verb|a4paper|). Perintah \verb|\usepackage| pertama menginformasikan kepada \LaTeX\ bahwa dokumen ini terdiri dari perintah dan struktur yang didukung oleh paket \verb|multicol|. Paket \verb|babel| mendukung opsi \verb|german| (mendukung bahasa Jerman) and \verb|french| (mendukung bahasa Perancis). Dan perintah yang terakhir mengatur tinggi \emph{default} area teks 3 baris lebih panjang ke bawah dari ukuran normal. 
 		
+		Generally, nonstandard \LaTeX\ package files contain modifications, extensions, or improvements \footnote{Many of these packages have become defacto standard and are described in this book. This does not mean, however, that packages that are necessarily less important or useful, of inferior quality, or should not be used. We merely concentrated on a few of the more established ones; for others, we chose to explain what functionality is possible in a given area.} with respect to standard \LaTeX, while commands in the preamble define changes for the current document. Thus, to modify, the layout of a document, you have several possibilities:
 		
-		Generally, nonstandard \LaTeX\ package files contain modifications, extensions, or improvements \footnote{Many of these packages have become de facto standard and are described in this book. This does not mean, however, that packages that are necessarily less important or useful, of inferior quality, or should not be used. We merely concentrated on a few of the more established ones; for others, we chose to explain what functionality is possible in a given area.} with respect to standard \LaTeX, while commands in the preamble define changes for the current document. Thus, to modify, the layout of a document, you have several possibilities:
-		
-		
+		Secara umum, file-file paket non-standar \LaTeX\ berisi modifikasi, ekstensi, atau peningkatan dari \LaTeX\ standar. Sedangkan, perintah di dalam \emph{preamble} mendefinisikan perubahan-perubahan khusus untuk dokumen yang sedang dikerjakan. Dengan demikian untuk memodifikasi tata letak suatu dokumen, anda harus mempertimbangkan beberapa kemungkinan berikut:
 		
 		\begin{itemize}
-			\item Change the standard settings for parameters in a class file by options defined for that class
+			\item Change the standard settings for parameters in a class file by options defined for that class.
+			\item Mengubah pengaturan standar parameter-parameter di dalam file kelas dengan cara mendefinisikan opsi-opsi yang mendefinisikan kelas tersebut.
 			\item Add one or more packages to your document and make use of them.
+			\item Tambahkan satu atau dua paket yang akan digunakan untuk dokumen anda.
 			\item Change the standard settings for parameters in a packages file by options defined for that package.
+			\item Mengubah pengaturan standar untuk parameter-parameter di dalam file-file opsi dari paket tersebut.
 			\item Write your own local packages containing special parameter settings and load them with \verb|usepackage| after the package or class they are supposed to modify (as explained in the next section).
+			\item Menuliskan paket-paket lokal yang berisi pengaturan-pengaturan parameter menggunakan perintah \verb|usepackage| yang dituliskan setelah pernyataan kelas atau paket.
 			\item Make final adjustments inside the preamble.
+			\item Melakukan penyesuaian akhir di dalam \emph{preamble}.
 		\end{itemize}
 		
 		If you want to get deeper into \LaTeX's internals, you can, of course, define your own general-purpose package that can be manipulated with options. You will find additional information on this topic in Appendix A.
 		
-		
+		Jika ingin menjelajahi lebih dalam mengenai internal \LaTeX, anda bisa mendefinisikan paket-paket \emph{general-purpose} menggunakan beberapa opsi. Lampiran A akan menjelaskan lebih mendetail mengenai topik ini.
 		
 		\subsection{Processing of options and packages} % 2.1.1
 		
 			Today's \LaTeX\ makes a clear distinction between declares option (of a class or package) and general-purpose package files. The latter have to be specified using the \verb|\usepackage| command. Think of options as properties of the whole document (when used in \verb|\documentclass|) or as properties of individual packages (if specified in \verb|\usepackage|).
 			
-			
+			Saat ini, \LaTeX\ benar-benar membedakan antara opsi-opsi yang dideklarasikan (oleh kelas atau paket) dengan file-file paket \emph{general-purpose}. File-file paket \emph{general-purpose} harus ditentukan menggunakan perintah \verb|\usepackage|. Opsi bisa dianggap sebagai properti dari keseluruhan dokumen bila digunakan dalam \verb|\documentclass|. Selain itu, opsi bisa dianggap sebagai properti dari masing-masing paket jika ditentukan menggunakan \verb|\usepackage|.
 			
 			You can specify options in a \verb|\usepackage| commands only if these options are declared by the package. Otherwise, you will receive an error message, informing you that your specified option is unknown to the package in question. Options to the \verb|\documentclass| are handled slightly differently. If a specified option is not declared by the class, it will be assumed to be a "global option".
+			
+			
 			
 			All options to \verb|\documentclass| (both declared and global ones) are automatically passed as class options to all \verb|\usepackage| declarations. Thus, if a package file loaded with a \verb|\usepackage| declaration recognize (i.e., declares) some of the class options, it can take appropriate actions. If not, the class options will be ignored while processing that package. Because all options have to be defined inside the class or package file, their actions are under the control of the class or package (an action can be anything from setting internal switches to reading an external file).  For this reason their order in the optional argument of \verb|\documentclass| or \verb|\usepackage| is (usually) irrelevant.
 			
