@@ -78,20 +78,23 @@
 			
 			You can specify options in a \verb|\usepackage| commands only if these options are declared by the package. Otherwise, you will receive an error message, informing you that your specified option is unknown to the package in question. Options to the \verb|\documentclass| are handled slightly differently. If a specified option is not declared by the class, it will be assumed to be a "global option".
 			
+			Opsi di dalam perintah \verb|\usepackage| harus dideklarasikan dengan jelas. Jika opsi tidak dinyatakan atau opsi tersebut tidak didukung, \LaTeX\ akan mengirimkan pesan \emph{error}. Sementara, opsi pada perintah \verb|\documentclass| lebih fleksibel. Jika tidak menuliskan opsi pada perintah ini, opsi yang dijalankan adalah "\emph{opsi global}" dari kelas dokumen ini. 
 			
+			All options to \verb|\documentclass| (both declared and global ones) are automatically passed as class options to all \verb|\usepackage| declarations. Thus, if a package file loaded with a \verb|\usepackage| declaration recognize (i.e., declares) some of the class options, it can take appropriate actions. If not, the class options will be ignored while processing that package. Because all options have to be defined inside the class or package file, their actions are under the control of the class or package (an action can be anything from setting internal switches to reading an external file). For this reason their order in the optional argument of \verb|\documentclass| or \verb|\usepackage| is (usually) irrelevant.
 			
-			All options to \verb|\documentclass| (both declared and global ones) are automatically passed as class options to all \verb|\usepackage| declarations. Thus, if a package file loaded with a \verb|\usepackage| declaration recognize (i.e., declares) some of the class options, it can take appropriate actions. If not, the class options will be ignored while processing that package. Because all options have to be defined inside the class or package file, their actions are under the control of the class or package (an action can be anything from setting internal switches to reading an external file).  For this reason their order in the optional argument of \verb|\documentclass| or \verb|\usepackage| is (usually) irrelevant.
+			Semua opsi dalam \verb|\documentclass|, baik dideklarasikan maupun opsi global, akan diteruskan kepada semua deklarasi \verb|\usepackage| jika opsi tersebut sesuai. Jika opsi tersebut tidak sesuai, \LaTeX\ akan mengabaikan begitu saja tanpa menampilkan pesan \emph{error}. Karena opsi-opsi ini didefinisikan di dalam file kelas atau paket. Tindakannya dikendalikan oleh oleh kelas atau paket (tindakan yang dimaksud bisa berupa pengaturan internal hingga membaca file eksternal). Oleh karena itulah, urutan penulisan beberapa opsi dalam argumen opsional \verb|\documentclass| atau \verb|\usepackage| tidak terlalu berpengaruh.
 			
 			If you want to use several packages, all taking the same options (for example, none), it is possible to load them all with a single \verb|\usepackage| command by specifying the package names as a comma-separated list in the mandatory argument. For example,
 			
-			
+			Jika anda ingin menggunakan beberapa paket dengan opsi yang sama, atau malah sama-sama tidak menggunakan opsi, maka anda hanya perlu menuliskan semuanya ke dalam satu perintah \verb|\usepackage| dengan cara menyebutkan masing-masing paket dan dipisahkan oleh koma. Perhatikan contoh berikut:
 			
 			\begin{verbatim}
-				\usepackage[german]{babel}
+				\usepackage[german]{babel}	\usepackage[german]{varioref}
 				\usepackage{multicol}	\usepackage{epic}
 			\end{verbatim}
 			
 			is equivalent to,
+			Pernyataan ini ekuivalen dengan,
 			
 			\begin{verbatim}
 				\usepackage[german]{babel, varioref} 
@@ -100,6 +103,8 @@
 			
 			Specifying \verb|german| as a global option to the class can further shorten the \verb|\usepackage| declaration as \verb|german| will be passed to all loaded packages and thus will be processed by those package that declare it.
 			
+			Penentuan \verb|german| sebagai opsi global dari suatu kelas dokumen dapat memperpendek deklarasi \verb|\usepackage|. Karena opsi \verb|german| akan diteruskan ke semua paket sehingga opsi ini akan diproses oleh paket-paket yang memang mendeklarasikannya.
+			
 			\begin{verbatim}
 				\documentclass[german]{book}
 				\usepackage{babel, varioref, multicol, epic}
@@ -107,19 +112,19 @@
 		
 			Of course, this assumes that neither \verb|multicol| nor \verb|epic| changes its behavior when \verb|german| is passed as a class option.
 			
-			
+			Dengan asumsi bahwa \verb|multicol| dan \verb|epic| tidak mengubah perilakunya ketika \verb|german| diteruskan sebagai opsi kelas. Paket yang mengenali \verb|german|, seperti \verb|babel| dan \verb|varioref|, otomatis bisa memakainya. Sementara, paket-paket yang tidak membutuhkan, seperti \verb|multicol| dan \verb|epic|, akan mengabaikan opsi ini tanpa memicu perubahan perilaku yang tidak diinginkan.
 			
 			Finally, when the \verb|\begin{document}| is reached, all global options are checked to see whether each has been by at least one package; if not, a warning message is displayed. It is usually a spelling mistake if your option name is never used; another possibility is the removal of a \verb|\usepackage| command loading a package that used this option previously.
 			
-			
+			Sebelum isi dokumen mulai diproses di bagian \verb|\begin{document}|, \LaTeX\ melakukan pengecekan akhir terhadap semua opsi global di \verb|documentclass|. Jika ada opsi yang tidak dikenali atau tidak dipakai oleh paket mana pun, \LaTeX\ tidak berhenti tetapi memberi peringatan, karena biasanya terdapat salah ejaan paket yang membutuhkan opsi itu sudah terhapus.
 			
 			If you want to make some modifications to a document class or a package (for example, changing parameter values or redefining some commands), you should put the relevant code into a separate file with the extension \verb|.sty|. Then load this file with a \verb|\usepackage| command after the package whose behavior you wish to modify (or the document class, if your modifications concern class issues).
 			
-			
+			Jika anda ingin memodifikasi suatu kelas dokumen atau paket, seperti mengubah beberapa nilai parameter atau mendefinisikan kembali beberapa perintah, anda bisa meletakkan kode-kode yang relevan itu ke dalam file terpisah dengan ekstensi \verb|.sty|. Kemudian, muat ulang file ini ke dalam perintah \verb|\usepackage| setelah kelas atau paket yang ingin diubah perilakunya. Agar pengaturan ini menimpa pengaturan bawaan.
 			
 			Alternatively, you can insert the modifications directly into the preamble of your document. In that case, you may have to bracket them with \verb|\makeatletter| and \verb|\makeatother| if they contain internal \LaTeX\ commands {i.e., those with an @ sign in their names}. For more details see the discussion pages 843 concerning internal commands in the preamble.
 			
-			
+			Sebagai alternatif, anda bisa menyisipkan hasil modifikasi secara langsung ke bagian \emph{preamble} dari suatu dokumen. Dalam kasus ini, anda mungkin perlu mengapit hasil modifikasi di antara \makeatletter| dengan \verb|\makeatother| jika hasil modifikasi mengandung perintah-perintah internal \LaTeX, seperti perintah yang mengandung tanda @. Penjelasan mendetail mengenai topik ini bisa dibaca di halaman 843 yang menjelaskan perintah-perintah internal dalam \emph{preamble}.
 			
 		\subsection{Splitting the source file into parts} % 2.1.2
 			Paragraf 2.1.2
