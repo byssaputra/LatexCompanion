@@ -72,7 +72,48 @@
 			
 			
 			You can specify options in a \verb|\usepackage| commands only if these options are declared by the package. Otherwise, you will receive an error message, informing you that your specified option is unknown to the package in question. Options to the \verb|\documentclass| are handled slightly differently. If a specified option is not declared by the class, it will be assumed to be a "global option".
+			
+			All options to \verb|\documentclass| (both declared and global ones) are automatically passed as class options to all \verb|\usepackage| declarations. Thus, if a package file loaded with a \verb|\usepackage| declaration recognize (i.e., declares) some of the class options, it can take appropriate actions. If not, the class options will be ignored while processing that package. Because all options have to be defined inside the class or package file, their actions are under the control of the class or package (an action can be anything from setting internal switches to reading an external file).  For this reason their order in the optional argument of \verb|\documentclass| or \verb|\usepackage| is (usually) irrelevant.
+			
+			If you want to use several packages, all taking the same options (for example, none), it is possible to load them all with a single \verb|\usepackage| command by specifying the package names as a comma-separated list in the mandatory argument. For example,
+			
+			
+			
+			\begin{verbatim}
+				\usepackage[german]{babel}
+				\usepackage{multicol}	\usepackage{epic}
+			\end{verbatim}
+			
+			is equivalent to,
+			
+			\begin{verbatim}
+				\usepackage[german]{babel, varioref} 
+				\usepackage{multicol, epic}
+			\end{verbatim}
+			
+			Specifying \verb|german| as a global option to the class can further shorten the \verb|\usepackage| declaration as \verb|german| will be passed to all loaded packages and thus will be processed by those package that declare it.
+			
+			\begin{verbatim}
+				\documentclass[german]{book}
+				\usepackage{babel, varioref, multicol, epic}
+			\end{verbatim}
 		
+			Of course, this assumes that neither \verb|multicol| nor \verb|epic| changes its behavior when \verb|german| is passed as a class option.
+			
+			
+			
+			Finally, when the \verb|\begin{document}| is reached, all global options are checked to see whether each has been by at least one package; if not, a warning message is displayed. It is usually a spelling mistake if your option name is never used; another possibility is the removal of a \verb|\usepackage| command loading a package that used this option previously.
+			
+			
+			
+			If you want to make some modifications to a document class or a package (for example, changing parameter values or redefining some commands), you should put the relevant code into a separate file with the extension \verb|.sty|. Then load this file with a \verb|\usepackage| command after the package whose behavior you wish to modify (or the document class, if your modifications concern class issues).
+			
+			
+			
+			Alternatively, you can insert the modifications directly into the preamble of your document. In that case, you may have to bracket them with \verb|\makeatletter| and \verb|\makeatother| if they contain internal \LaTeX\ commands {i.e., those with an @ sign in their names}. For more details see the discussion pages 843 concerning internal commands in the preamble.
+			
+			
+			
 		\subsection{Splitting the source file into parts} % 2.1.2
 			Paragraf 2.1.2
 		
