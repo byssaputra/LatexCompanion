@@ -130,11 +130,11 @@
 		
 			\LaTeX\ source documents can be conveniently split into several parts by using \verb|\include| commands. Moreover, documents can be reformatted piecewise by specifying as arguments of an \verb|\includeonly| command only those files \LaTeX\ has to reprocess. For the other files that are specified in \verb|include| statements, the counter information (page, chapter, table, figure, equation, ...) will be read from the corresponding \verb|.aux| files as long as they have been generated during a previous run.
 			
-			
+			Dokumen sumber \LaTeX\ dapat dibagi-bagi menjadi beberapa bagian menggunakan perintah \verb|\include|. Selain itu, bagian dokumen tertentu dapat diformat berulang-ulang menggunakan perintah \verb|\includeonly| tanpa perlu mengompilasi bagian lain. Misal, anda membuat dokumen yang terdiri dari bab 1 hingga bab 5. Jika anda hanya mengedit bab 2 saja, maka anda cukup memformat ulang bab 2 ini saja menggunakan perintah \verb|\includeonly|, tanpa harus memformat semua bab. Walaupun demikian, setiap informasi penghitung (seperti nomor halaman) yang sebelumnya sudah dipanggil oleh perintah \verb|\include| tidak akan rusak atau berubah menjadi 1. Karena file \verb|.aux| sudah menyimpan informasi ini pada proses kompilasi sebelumnya. 
 			
 			In the following example, the user wants to reprocess only files \verb|chap1.tex| and \verb|appen1.tex|.
 			
-			
+			Pada contoh kode berikut ini, pengguna hanya ingin memproses file \verb|chap1.tex| dan \verb|appen1.tex|.
 			
 			\begin{verbatim}
 				\documentclass{book}	% the document class "book"
@@ -150,15 +150,15 @@
 			
 			Be aware that \LaTeX\ only issues a warning message like "\verb|No file xxx.tex|" when it cannot find a file specified in an \verb|include| statement, not an error message, and continues processing.
 			
-			
+			Jangan kaget apabila \LaTeX\ menampilkan pesan peringatan, seperti \\ "\verb|No file xxx.tex|". Pesan ini bukan pesan \emph{error}. Pesan ini muncul karena \LaTeX\ tidak menemukan nama file yang dipanggil dalam perintah \verb|include|, baik karena terhapus atau memang belum dibuat.
 			
 			If the information in the \verb|.aux| files is up-to-date, it is possible to process only part of a document and have all counters, cross-references, and page be corrected in the reformatted part. However, if one of the counters (including the page number for cross-references) changes in the reprocessed part, then the complete document might have to be rerun to get the index, table of contents, and bibliographic references consistently correct.
 			
-			
+			Jika perubahan sebagian file yang dikompilasi oleh perintah \verb|includeonly| tidak mengubah informasi penghitung dan referensi silang maka informasi dalam file \verb|.aux| tidak berubah. Sehingga, anda bisa mengompilasi dokumen menggunakan perintah ini ketika memperbaiki salah ketik, mengganti pilihan kata selama tidak mengubah jumlah halaman. Jika perubahan yang dilakukan sampai mengubah informasi penghitung maka seluruh dokumen harus dikompilasi ulang untuk memperbarui file \verb|.aux|. Agar informasi penghitung ini tetap sinkron.
 			
 			Note that each document part loaded via \verb|\include| starts on a new page and finishes by calling \verb|\clearpage|; thus, floats contained therein will not move outside the pages produced by this part. So natural candidates for \verb|\include| are whole chapters of a book but not necessarily small fractions of text.
 			
-			
+			Satu hal yang perlu dicatat adalah bagian dokumen yang dimuat menggunakan perintah \verb|include| selalu dimulai dengan halaman baru dan diakhir dengan memanggil perintah \verb|\clearpage|. Semua elemen-elemen \emph{float}, seperti gambar atau tabel, yang belum tercetak di file itu "dipaksa" muncul di bagian akhir sebelum pindah ke bab berikutnya. Sehingga, perintah \verb|include| cocok untuk file yang berisi keseluruhan bab dalam buku bukan untuk potongan teks kecil.
 			
 			While it is certainly an advantage to split a larger document into smaller parts and to work on more manageable files with a text editor, partial reformatting should be used only with great care and when still in the developing stage for one or more chapters. When a final and completely correct copy is needed, the only safe procedure is to reprocess the complete document. If a document is too large to process in a single run, it can be subdivided into parts that can be run separately. However, in this case, the pieces must be processed \emph{in the correct sequence} (if necessary several times), to ensure that the cross-references and page numbers are correct.
 			
