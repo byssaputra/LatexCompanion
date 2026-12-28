@@ -127,8 +127,64 @@
 			Sebagai alternatif, anda bisa menyisipkan hasil modifikasi secara langsung ke bagian \emph{preamble} dari suatu dokumen. Dalam kasus ini, anda mungkin perlu mengapit hasil modifikasi di antara \makeatletter| dengan \verb|\makeatother| jika hasil modifikasi mengandung perintah-perintah internal \LaTeX, seperti perintah yang mengandung tanda @. Penjelasan mendetail mengenai topik ini bisa dibaca di halaman 843 yang menjelaskan perintah-perintah internal dalam \emph{preamble}.
 			
 		\subsection{Splitting the source file into parts} % 2.1.2
-			\LaTeX\ source documents can be conveniently split into several parts by using \verb|\include| commands. Moreover, documents can be reformatted piecewise by specifying as arguments of an \verb|\includeonly| command only those files \LaTeX\ has to reprocess. For the other files that are specified in \verb|include| statements, the counter information (page, chapter, table, figure, equation, ...) will be read from the corresponding \verb|.aux| files as long as they have been generated during a previous run.
 		
+			\LaTeX\ source documents can be conveniently split into several parts by using \verb|\include| commands. Moreover, documents can be reformatted piecewise by specifying as arguments of an \verb|\includeonly| command only those files \LaTeX\ has to reprocess. For the other files that are specified in \verb|include| statements, the counter information (page, chapter, table, figure, equation, ...) will be read from the corresponding \verb|.aux| files as long as they have been generated during a previous run.
+			
+			
+			
+			In the following example, the user wants to reprocess only files \verb|chap1.tex| and \verb|appen1.tex|.
+			
+			
+			
+			\begin{verbatim}
+				\documentclass{book}	% the document class "book"
+				\includeonly{chap1, appen1}	% only include chap1 and appen1
+				\begin{document}
+					\include{chap1}		% input chap1.tex
+					\include{chap2}		% input chap2.tex
+					\include{chap3}		% input chap3.tex
+					\include{appen1}	% input appen1.tex
+					\include{appen2}	% input appen2.tex
+				\end{document}
+			\end{verbatim}
+			
+			Be aware that \LaTeX\ only issues a warning message like "\verb|No file xxx.tex|" when it cannot find a file specified in an \verb|include| statement, not an error message, and continues processing.
+			
+			
+			
+			If the information in the \verb|.aux| files is up-to-date, it is possible to process only part of a document and have all counters, cross-references, and page be corrected in the reformatted part. However, if one of the counters (including the page number for cross-references) changes in the reprocessed part, then the complete document might have to be rerun to get the index, table of contents, and bibliographic references consistently correct.
+			
+			
+			
+			Note that each document part loaded via \verb|\include| starts on a new page and finishes by calling \verb|\clearpage|; thus, floats contained therein will not move outside the pages produced by this part. So natural candidates for \verb|\include| are whole chapters of a book but not necessarily small fractions of text.
+			
+			
+			
+			While it is certainly an advantage to split a larger document into smaller parts and to work on more manageable files with a text editor, partial reformatting should be used only with great care and when still in the developing stage for one or more chapters. When a final and completely correct copy is needed, the only safe procedure is to reprocess the complete document. If a document is too large to process in a single run, it can be subdivided into parts that can be run separately. However, in this case, the pieces must be processed \emph{in the correct sequence} (if necessary several times), to ensure that the cross-references and page numbers are correct.
+			
+			
+			
+			If you intend to work with \verb|\include| commands, consider using the small packages \verb|askinclude| created by Pablo Straub. It interactively asks you which files to include. You can then specify the files as a comma-separated list (i.e., what you would put into the \verb|\includeonly| argument). If the Enter button is pressed in response, then the files from the previous run are included automatically (except on the first run, where this response means to include all files). If the answer is \verb|a*| then all files are included; \verb|a-| means no files should be included. This way you do not have to modify your master source to process different parts of your document (a very useful feature during the production of this book).
+			
+			
+			
+			An extension to the \verb|\include| mechanism is provided by the package \verb|excludeonly| created by Dan Luecking and Donlad Arseneau. It offers the command \verb|\excludeonly|, which takes a comma-separated list of \verb|\include| file names and prevents their inclusion. If both \verb|\includeonly| and \verb|\excludeonly| are used, then only the files permitted by both declarations are used. For example,
+			
+			
+			
+			\begin{verbatim}
+				\includeonly{chap1, chap2, chap3, appen1}
+				\excludeonly{chap2, chap3, appen2}
+			\end{verbatim}
+			
+			results in only \verb|chap1| and \verb|appen1| being included. This behavior actually contradict the package name, which indicates that "only" the given list is excluded. You can achieve this effect by calling the package with the option \verb|only|, in which case an \verb|\includeonly| declaration is ignored.
+			
+			
+			
+			This package redefines the internal \verb|\@include| command, so it will not work with packages or classes that redefine this command as well. Known conflicts are with the document classes \verb|paper| and \verb|thesis| by Wenzel Matiaske.
+			
+			
+			
 		\subsection{Combining several files} % 2.1.3
 			Paragraf 2.1.3
 		
