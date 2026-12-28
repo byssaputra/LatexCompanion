@@ -127,7 +127,7 @@
 			Sebagai alternatif, anda bisa menyisipkan hasil modifikasi secara langsung ke bagian \emph{preamble} dari suatu dokumen. Dalam kasus ini, anda mungkin perlu mengapit hasil modifikasi di antara \makeatletter| dengan \verb|\makeatother| jika hasil modifikasi mengandung perintah-perintah internal \LaTeX, seperti perintah yang mengandung tanda @. Penjelasan mendetail mengenai topik ini bisa dibaca di halaman 843 yang menjelaskan perintah-perintah internal dalam \emph{preamble}.
 			
 		\subsection{Splitting the source file into parts} % 2.1.2
-			Paragraf 2.1.2
+			\LaTeX\ source documents can be conveniently split into several parts by using \verb|\include| commands. Moreover, documents can be reformatted piecewise by specifying as arguments of an \verb|\includeonly| command only those files \LaTeX\ has to reprocess. For the other files that are specified in \verb|include| statements, the counter information (page, chapter, table, figure, equation, ...) will be read from the corresponding \verb|.aux| files as long as they have been generated during a previous run.
 		
 		\subsection{Combining several files} % 2.1.3
 			Paragraf 2.1.3
